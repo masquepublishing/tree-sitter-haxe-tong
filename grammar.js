@@ -680,9 +680,26 @@ export default grammar({
         optional(field("params", $._type_arguments)),
       ),
 
+    // A conditional selecting between two TYPES: `var y:#if flash Int #else
+    // Float #end;`, `function f(a:#if flash Null<Bool> #else Bool #end = false)`.
+    // Narrower than reusing $.conditional (an `extras` member): its branches
+    // are types, so it only competes where a type is expected.
+    conditional_type: ($) =>
+      prec.right(
+        seq(
+          "#if",
+          $.compile_condition,
+          field("then", $.ComplexType),
+          repeat(seq("#elseif", $.compile_condition, field("then", $.ComplexType))),
+          optional(seq("#else", field("else", $.ComplexType))),
+          $.conditional_end,
+        ),
+      ),
+
     ComplexType: ($) =>
       choice(
         $._base_type,
+        $.conditional_type,
         prec.left(
           2,
           field("TIntersection", seq($.ComplexType, "&", $.ComplexType)),
