@@ -729,6 +729,11 @@ export default grammar({
               ...RESERVED_KEYWORDS.map((kw) => alias(kw, $.identifier)),
             ),
           ),
+          // Metadata names may be DOTTED -- `@:flash.property`, `@:cpp.Native`.
+          // Each dotted segment is tagged `name` as well, matching how `import`
+          // exposes its own dotted path as repeated `path` fields, so
+          // `children_by_field_name("name")` yields every segment in order.
+          repeat(seq(token.immediate("."), field("name", $.identifier))),
           optional(seq("(", field("params", commaSep($._Expr)), ")")),
         ),
       ),
