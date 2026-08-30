@@ -795,6 +795,17 @@ export default grammar({
             repeat1(choice($.visibility, "dynamic", "inline", "static")),
           ),
           choice("var", "final"),
+          // The `?` optional marker, for the class-notation form of an
+          // anonymous structure: `typedef R = { var ?audioLevel:Float; }`.
+          // The comma form (`{ ?audioLevel:Float }`) already allowed it via
+          // $.Field, but $._class_field -- which TAnonymous also accepts --
+          // did not, so the two spellings disagreed.
+          //
+          // $._class_field is shared with ClassType, so this also admits `var
+          // ?x:Int;` inside a real class body, where Haxe has no meaning for
+          // it. Kept permissive rather than duplicating ClassVar for the
+          // anonymous case.
+          optional($.optional),
           field("name", $.identifier),
           optional($.property_accessor),
           optional($._type_annotation),
