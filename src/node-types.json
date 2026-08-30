@@ -677,6 +677,10 @@
         {
           "type": "TypePath",
           "named": true
+        },
+        {
+          "type": "conditional_type",
+          "named": true
         }
       ]
     }
@@ -8707,6 +8711,46 @@
       "types": [
         {
           "type": "String",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "conditional_type",
+    "named": true,
+    "fields": {
+      "else": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "ComplexType",
+            "named": true
+          }
+        ]
+      },
+      "then": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "ComplexType",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "compile_condition",
+          "named": true
+        },
+        {
+          "type": "conditional_end",
           "named": true
         }
       ]

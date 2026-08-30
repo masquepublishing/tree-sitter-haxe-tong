@@ -3373,12 +3373,94 @@
         }
       ]
     },
+    "conditional_type": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "#if"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "compile_condition"
+          },
+          {
+            "type": "FIELD",
+            "name": "then",
+            "content": {
+              "type": "SYMBOL",
+              "name": "ComplexType"
+            }
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "#elseif"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "compile_condition"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "then",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "ComplexType"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "#else"
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "else",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "ComplexType"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "SYMBOL",
+            "name": "conditional_end"
+          }
+        ]
+      }
+    },
     "ComplexType": {
       "type": "CHOICE",
       "members": [
         {
           "type": "SYMBOL",
           "name": "_base_type"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "conditional_type"
         },
         {
           "type": "PREC_LEFT",
