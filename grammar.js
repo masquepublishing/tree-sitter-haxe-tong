@@ -111,19 +111,12 @@ export default grammar({
     global: (_) => RESERVED_KEYWORDS,
   },
   conflicts: ($) => [
-    // `extern` is legal both as a TYPE modifier (`extern class Foo`) and as a
-    // FIELD modifier (`extern private static inline var W:Int = 1024;`), so a
-    // leading modifier run is ambiguous between opening a type declaration and
-    // opening one of its members until the next keyword settles it.
-    [$.ClassType, $.ClassVar, $.ClassMethod, $.DefType, $.EnumType],
-    [
-      $.ClassType,
-      $.ClassVar,
-      $.ClassMethod,
-      $.DefType,
-      $.EnumType,
-      $._conditional_body,
-    ],
+    // A bare modifier inside a `#if` body (`#if swc extern #end class ...`)
+    // looks, at the modifier itself, like the start of a field or function
+    // declaration that the conditional happens to guard. Only the token after
+    // the modifier run -- `#end` versus a declaration keyword -- separates them.
+    [$.ECall, $.EFunction, $.ClassMethod, $._conditional_body],
+    [$.ClassType, $.ClassMethod, $._conditional_body],
     [
       $.AbstractType,
       $.ClassMethod,
@@ -1069,6 +1062,18 @@ export default grammar({
         $._expr_statement,
         $._type_decl,
         $.visibility,
+        // A bare modifier, for a conditional that guards only part of a
+        // declaration's modifier run rather than a whole declaration:
+        //
+        //     #if swc extern #end class ChatPanel extends ChatPanelBase { ... }
+        //
+        // $.visibility already covered `public`/`private` here; the remaining
+        // modifiers did not, so the common target-gated `extern` form failed.
+        alias(
+          choice("abstract", "dynamic", "extern", "final", "inline", "macro",
+                 "overload", "override", "static"),
+          $.modifier,
+        ),
         $.conditional_error,
         repeat1($.MetaDataEntry),
       ),

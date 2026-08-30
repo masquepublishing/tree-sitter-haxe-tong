@@ -6038,6 +6038,52 @@
           "name": "visibility"
         },
         {
+          "type": "ALIAS",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "abstract"
+              },
+              {
+                "type": "STRING",
+                "value": "dynamic"
+              },
+              {
+                "type": "STRING",
+                "value": "extern"
+              },
+              {
+                "type": "STRING",
+                "value": "final"
+              },
+              {
+                "type": "STRING",
+                "value": "inline"
+              },
+              {
+                "type": "STRING",
+                "value": "macro"
+              },
+              {
+                "type": "STRING",
+                "value": "overload"
+              },
+              {
+                "type": "STRING",
+                "value": "override"
+              },
+              {
+                "type": "STRING",
+                "value": "static"
+              }
+            ]
+          },
+          "named": true,
+          "value": "modifier"
+        },
+        {
           "type": "SYMBOL",
           "name": "conditional_error"
         },
@@ -6120,18 +6166,14 @@
   ],
   "conflicts": [
     [
-      "ClassType",
-      "ClassVar",
+      "ECall",
+      "EFunction",
       "ClassMethod",
-      "DefType",
-      "EnumType"
+      "_conditional_body"
     ],
     [
       "ClassType",
-      "ClassVar",
       "ClassMethod",
-      "DefType",
-      "EnumType",
       "_conditional_body"
     ],
     [
