@@ -111,6 +111,22 @@ export default grammar({
     global: (_) => RESERVED_KEYWORDS,
   },
   conflicts: ($) => [
+    // INTEGRATION-ONLY. Neither fix needs this alone; together they do.
+    // `fix/extern-field-modifier` makes `extern` a field modifier, and
+    // `fix/modifier-in-conditional-body` makes a bare modifier a legal
+    // conditional body. A modifier run inside `#if` can then be read as the
+    // conditional's body or as the head of any declaration it guards, and
+    // nothing separates them until the run ends.
+    [$.ClassMethod, $.ClassType, $.ClassVar, $.DefType, $._conditional_body],
+    [
+      $.ClassType,
+      $.ClassVar,
+      $.ClassMethod,
+      $.DefType,
+      $.EnumType,
+      $._conditional_body,
+    ],
+    [$.ClassType, $.ClassVar, $.ClassMethod, $.DefType, $.EnumType],
     // A bare modifier inside a `#if` body (`#if swc extern #end class ...`)
     // looks, at the modifier itself, like the start of a field or function
     // declaration that the conditional happens to guard. Only the token after

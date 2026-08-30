@@ -6248,6 +6248,28 @@
   ],
   "conflicts": [
     [
+      "ClassMethod",
+      "ClassType",
+      "ClassVar",
+      "DefType",
+      "_conditional_body"
+    ],
+    [
+      "ClassType",
+      "ClassVar",
+      "ClassMethod",
+      "DefType",
+      "EnumType",
+      "_conditional_body"
+    ],
+    [
+      "ClassType",
+      "ClassVar",
+      "ClassMethod",
+      "DefType",
+      "EnumType"
+    ],
+    [
       "ECall",
       "EFunction",
       "ClassMethod",
