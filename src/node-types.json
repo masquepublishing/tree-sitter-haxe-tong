@@ -71,6 +71,10 @@
         {
           "type": "TypeParameter",
           "named": true
+        },
+        {
+          "type": "conditional",
+          "named": true
         }
       ]
     }
@@ -227,6 +231,10 @@
           },
           {
             "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
             "named": true
           },
           {
@@ -397,6 +405,10 @@
         {
           "type": "TypeParameter",
           "named": true
+        },
+        {
+          "type": "conditional",
+          "named": true
         }
       ]
     }
@@ -548,6 +560,10 @@
         },
         {
           "type": "String",
+          "named": true
+        },
+        {
+          "type": "conditional",
           "named": true
         },
         {
@@ -854,6 +870,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -1028,6 +1048,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -1197,6 +1221,10 @@
         },
         {
           "type": "String",
+          "named": true
+        },
+        {
+          "type": "conditional",
           "named": true
         },
         {
@@ -1409,6 +1437,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -1596,6 +1628,10 @@
           },
           {
             "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
             "named": true
           },
           {
@@ -1927,6 +1963,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -2096,6 +2136,10 @@
         },
         {
           "type": "String",
+          "named": true
+        },
+        {
+          "type": "conditional",
           "named": true
         },
         {
@@ -2287,6 +2331,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -2458,6 +2506,10 @@
           },
           {
             "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
             "named": true
           },
           {
@@ -2638,6 +2690,10 @@
           },
           {
             "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
             "named": true
           },
           {
@@ -2828,6 +2884,10 @@
           },
           {
             "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
             "named": true
           },
           {
@@ -3036,6 +3096,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -3234,6 +3298,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -3405,6 +3473,10 @@
           },
           {
             "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
             "named": true
           },
           {
@@ -3633,6 +3705,10 @@
           },
           {
             "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
             "named": true
           },
           {
@@ -3872,6 +3948,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -4047,6 +4127,10 @@
           },
           {
             "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
             "named": true
           },
           {
@@ -4228,6 +4312,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -4405,6 +4493,10 @@
           },
           {
             "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
             "named": true
           },
           {
@@ -4591,6 +4683,10 @@
         },
         {
           "type": "TypePath",
+          "named": true
+        },
+        {
+          "type": "conditional",
           "named": true
         },
         {
@@ -4787,6 +4883,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -4956,6 +5056,10 @@
         },
         {
           "type": "String",
+          "named": true
+        },
+        {
+          "type": "conditional",
           "named": true
         },
         {
@@ -5158,6 +5262,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -5338,6 +5446,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -5512,6 +5624,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -5683,6 +5799,10 @@
           },
           {
             "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
             "named": true
           },
           {
@@ -5863,6 +5983,10 @@
           },
           {
             "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
             "named": true
           },
           {
@@ -6050,6 +6174,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -6224,6 +6352,10 @@
         },
         {
           "type": "String",
+          "named": true
+        },
+        {
+          "type": "conditional",
           "named": true
         },
         {
@@ -6436,6 +6568,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -6605,6 +6741,10 @@
         },
         {
           "type": "String",
+          "named": true
+        },
+        {
+          "type": "conditional",
           "named": true
         },
         {
@@ -6811,6 +6951,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -6995,6 +7139,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -7166,6 +7314,10 @@
           },
           {
             "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
             "named": true
           },
           {
@@ -7524,6 +7676,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -7737,6 +7893,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -7841,6 +8001,10 @@
         },
         {
           "type": "MetaDataEntry",
+          "named": true
+        },
+        {
+          "type": "conditional",
           "named": true
         }
       ]
@@ -8013,7 +8177,6 @@
   {
     "type": "conditional",
     "named": true,
-    "extra": true,
     "fields": {
       "meta": {
         "multiple": true,
@@ -8180,6 +8343,10 @@
         },
         {
           "type": "compile_condition",
+          "named": true
+        },
+        {
+          "type": "conditional",
           "named": true
         },
         {
@@ -8417,6 +8584,10 @@
           "named": true
         },
         {
+          "type": "conditional",
+          "named": true
+        },
+        {
           "type": "conditional_error",
           "named": true
         },
@@ -8640,6 +8811,10 @@
         },
         {
           "type": "compile_condition",
+          "named": true
+        },
+        {
+          "type": "conditional",
           "named": true
         },
         {
@@ -8918,6 +9093,10 @@
           "named": true
         },
         {
+          "type": "conditional",
+          "named": true
+        },
+        {
           "type": "false",
           "named": true
         },
@@ -9086,6 +9265,10 @@
         },
         {
           "type": "String",
+          "named": true
+        },
+        {
+          "type": "conditional",
           "named": true
         },
         {
@@ -9285,6 +9468,10 @@
         },
         {
           "type": "String",
+          "named": true
+        },
+        {
+          "type": "conditional",
           "named": true
         },
         {
@@ -9566,6 +9753,10 @@
           "named": true
         },
         {
+          "type": "conditional",
+          "named": true
+        },
+        {
           "type": "false",
           "named": true
         },
@@ -9754,6 +9945,10 @@
             "named": true
           },
           {
+            "type": "conditional",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -9925,6 +10120,10 @@
           },
           {
             "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
             "named": true
           },
           {
@@ -10103,6 +10302,10 @@
           },
           {
             "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
             "named": true
           },
           {
@@ -10287,6 +10490,10 @@
           },
           {
             "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
             "named": true
           },
           {
@@ -10477,6 +10684,10 @@
           },
           {
             "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
             "named": true
           },
           {

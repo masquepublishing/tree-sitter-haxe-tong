@@ -106,11 +106,31 @@ const RESERVED_KEYWORDS = [
 
 export default grammar({
   name: "haxe",
-  extras: ($) => [/\s+/, $.comment, $.conditional],
+  // $.conditional is deliberately NOT an `extras` member. As an extra it can
+  // appear between any two tokens, but it can then never yield a VALUE, so
+  // `var x = #if html5 true #else false #end;` loses its initializer. It also
+  // cannot be repaired by adding a value-position rule alongside it: extras do
+  // not participate in GLR backtracking, so as soon as any real rule can begin
+  // with `#if` the extras path stops being tried at all and conditionals break
+  // globally. It is therefore named explicitly at each position it may occupy.
+  extras: ($) => [/\s+/, $.comment],
   reserved: {
     global: (_) => RESERVED_KEYWORDS,
   },
   conflicts: ($) => [
+    // With $.conditional named explicitly at both module level and in
+    // expression position, a top-level `#if` can begin either a module-level
+    // conditional or an expression statement that happens to start with one.
+    [$.module, $._expr_prim],
+    // Likewise inside a block: a `#if` there can be a guarded statement run or
+    // a conditional standing as the value of the expression statement itself.
+    [$._expr_prim, $.EBlock],
+    // And in a class body, where the same `#if` can guard fields or stand as
+    // the value of a field initializer.
+    [$._expr_prim, $._class_field],
+    // A `#if` reached from expression position can itself begin another
+    // conditional, so the rule is ambiguous with itself at the nesting point.
+    [$._expr_prim],
     [
       $.AbstractType,
       $.ClassMethod,
@@ -177,8 +197,13 @@ export default grammar({
     module: ($) =>
       seq(
         optional($.package),
-        repeat(choice($.import, $.using)),
-        repeat(choice($._type_decl, $._expr_statement)),
+        // $.conditional belongs in the import run as well as the declaration
+        // run below: a `#if` guarding a target-specific import sits BETWEEN
+        // imports (`#if flash import flash.X; #end` followed by more plain
+        // imports), and without it here the conditional ends the import run
+        // and every import after it fails.
+        repeat(choice($.import, $.using, $.conditional)),
+        repeat(choice($._type_decl, $._expr_statement, $.conditional)),
       ),
 
     //////////////////////////////////////////////////////////////////////////
@@ -246,6 +271,7 @@ export default grammar({
         $.EWhile,
         $._expr_meta,
         $.EBlock,
+        $.conditional,
       ),
     _expr_atom: ($) =>
       choice($._EConst, $._EParenthesis, $.EObjectDecl, $.EArrayDecl, $.ENew),
@@ -434,7 +460,11 @@ export default grammar({
           seq(field("operand", $._expr_lhs), field("op", choice("++", "--"))),
         ),
       ),
-    EBlock: ($) => prec.dynamic(-1, seq("{", repeat($._expr_statement), "}")),
+    EBlock: ($) =>
+      prec.dynamic(
+        -1,
+        seq("{", repeat(choice($._expr_statement, $.conditional)), "}"),
+      ),
     EObjectDecl: ($) =>
       prec.dynamic(
         -1,
@@ -786,7 +816,10 @@ export default grammar({
         "}",
       ),
     _class_field: ($) =>
-      seq(repeat($.MetaDataEntry), choice($.ClassVar, $.ClassMethod)),
+      choice(
+        seq(repeat($.MetaDataEntry), choice($.ClassVar, $.ClassMethod)),
+        $.conditional,
+      ),
     ClassVar: ($) =>
       prec.left(
         PREC.ASSIGN,

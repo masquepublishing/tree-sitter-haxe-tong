@@ -30,6 +30,10 @@
               {
                 "type": "SYMBOL",
                 "name": "using"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "conditional"
               }
             ]
           }
@@ -46,6 +50,10 @@
               {
                 "type": "SYMBOL",
                 "name": "_expr_statement"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "conditional"
               }
             ]
           }
@@ -485,6 +493,10 @@
         {
           "type": "SYMBOL",
           "name": "EBlock"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "conditional"
         }
       ]
     },
@@ -1959,8 +1971,17 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_expr_statement"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_expr_statement"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "conditional"
+                }
+              ]
             }
           },
           {
@@ -4565,27 +4586,36 @@
       ]
     },
     "_class_field": {
-      "type": "SEQ",
+      "type": "CHOICE",
       "members": [
         {
-          "type": "REPEAT",
-          "content": {
-            "type": "SYMBOL",
-            "name": "MetaDataEntry"
-          }
-        },
-        {
-          "type": "CHOICE",
+          "type": "SEQ",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "ClassVar"
+              "type": "REPEAT",
+              "content": {
+                "type": "SYMBOL",
+                "name": "MetaDataEntry"
+              }
             },
             {
-              "type": "SYMBOL",
-              "name": "ClassMethod"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "ClassVar"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "ClassMethod"
+                }
+              ]
             }
           ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "conditional"
         }
       ]
     },
@@ -6051,13 +6081,24 @@
     {
       "type": "SYMBOL",
       "name": "comment"
-    },
-    {
-      "type": "SYMBOL",
-      "name": "conditional"
     }
   ],
   "conflicts": [
+    [
+      "module",
+      "_expr_prim"
+    ],
+    [
+      "_expr_prim",
+      "EBlock"
+    ],
+    [
+      "_expr_prim",
+      "_class_field"
+    ],
+    [
+      "_expr_prim"
+    ],
     [
       "AbstractType",
       "ClassMethod",
