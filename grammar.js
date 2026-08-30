@@ -963,10 +963,20 @@ export default grammar({
         /\d[\d_]*/,
       ),
 
+    // Three gaps against the Haxe spec, all in the same token:
+    //   - a leading-dot fraction (`.5`, `g.lineStyle(.5, ...)`) is a legal
+    //     Float; 162 files here use one, and every occurrence broke the
+    //     enclosing expression, class field, or call.
+    //   - the exponent marker was written `[ee]`, a character class holding
+    //     the same letter twice, so it accepted only lowercase `e`. `1.0E5`
+    //     is equally legal and appears in 42 files.
+    //   - the bare-exponent form required TWO or more leading digits
+    //     (`\d[\d_]+`), so `1e5` did not parse while `10e5` did.
     Float: (_) =>
       choice(
-        /\d[\d_]*\.\d[\d_]*([ee][+-]?\d[\d_]*)?/,
-        /\d[\d_]+[ee][+-]?\d[\d_]*/,
+        /\d[\d_]*\.\d[\d_]*([eE][+-]?\d[\d_]*)?/,
+        /\.\d[\d_]*([eE][+-]?\d[\d_]*)?/,
+        /\d[\d_]*[eE][+-]?\d[\d_]*/,
       ),
 
     String: ($) =>
