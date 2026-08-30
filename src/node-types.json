@@ -8215,6 +8215,10 @@
           "named": true
         },
         {
+          "type": "modifier",
+          "named": true
+        },
+        {
           "type": "null",
           "named": true
         },
@@ -8434,6 +8438,10 @@
         },
         {
           "type": "macro",
+          "named": true
+        },
+        {
+          "type": "modifier",
           "named": true
         },
         {
@@ -8660,6 +8668,10 @@
         },
         {
           "type": "macro",
+          "named": true
+        },
+        {
+          "type": "modifier",
           "named": true
         },
         {
@@ -10951,6 +10963,10 @@
   {
     "type": "macro",
     "named": false
+  },
+  {
+    "type": "modifier",
+    "named": true
   },
   {
     "type": "never",
