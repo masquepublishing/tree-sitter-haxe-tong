@@ -580,6 +580,10 @@
         {
           "type": "SYMBOL",
           "name": "ENew"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "EUnop"
         }
       ]
     },

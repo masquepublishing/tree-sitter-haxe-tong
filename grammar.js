@@ -283,6 +283,10 @@ export default grammar({
         $.EObjectDecl,
         $.EArrayDecl,
         $.ENew,
+        // A unary-prefixed value: `{ centerX: -2 }`, `f(-1)`, `[ -1, -2 ]`.
+        // Without this a negated literal cannot appear anywhere _expr_value is
+        // used -- most visibly as an object-declaration field value.
+        $.EUnop,
       ),
     _expr_lhs: ($) => choice($.identifier, $.EField, $.EArray),
 
