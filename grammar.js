@@ -117,6 +117,7 @@ export default grammar({
     // conditional body. A modifier run inside `#if` can then be read as the
     // conditional's body or as the head of any declaration it guards, and
     // nothing separates them until the run ends.
+    [$._var_declarator],
     [$.ClassMethod, $.ClassType, $.ClassVar, $.DefType, $._conditional_body],
     [
       $.ClassType,
@@ -381,14 +382,14 @@ export default grammar({
         PREC.ASSIGN,
         seq(
           choice("var", "final"),
-          commaSep1(
-            seq(
-              field("name", $.identifier),
-              optional(field("type", $._type_annotation)),
-              optional(seq("=", field("value", $._Expr))),
-            ),
-          ),
+          commaSep1($._var_declarator),
         ),
+      ),
+    _var_declarator: ($) =>
+      seq(
+        field("name", $.identifier),
+        optional(field("type", $._type_annotation)),
+        optional(seq("=", field("value", $._Expr))),
       ),
     ETernary: ($) =>
       prec.right(
