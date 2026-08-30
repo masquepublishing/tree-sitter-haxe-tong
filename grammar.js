@@ -306,7 +306,12 @@ export default grammar({
           field("object", $._Expr),
           field("op", choice(".", "?.")),
           optional("$"),
-          field("name", $.identifier),
+          // `new` is admitted as a field name for Haxe's constructor-reference
+          // idiom, where `Type.new` denotes the constructor as a first-class
+          // function value (`var ctor = VPSingleHand.new;`,
+          // `array.map(Point.new)`). It is a reserved word, so it does not
+          // match $.identifier on its own.
+          field("name", choice($.identifier, alias("new", $.identifier))),
         ),
       ),
     EArray: ($) =>
