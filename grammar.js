@@ -472,11 +472,18 @@ export default grammar({
         -1,
         seq(
           "{",
-          commaSep(
+          // A trailing comma after the last field is legal Haxe and is the
+          // house style for multi-line callback configs. 73 files here.
+          optional(
             seq(
-              field("name", choice($.identifier, $.String)),
-              ":",
-              field("value", $._Expr),
+              commaSep1(
+                seq(
+                  field("name", choice($.identifier, $.String)),
+                  ":",
+                  field("value", $._Expr),
+                ),
+              ),
+              optional(","),
             ),
           ),
           "}",
