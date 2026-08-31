@@ -257,6 +257,7 @@ export default grammar({
     _expr_prim: ($) =>
       choice(
         $._expr_atom,
+        $._conditional_expr,
         $.EBreak,
         $.EContinue,
         $.EFor,
@@ -1131,6 +1132,37 @@ export default grammar({
         $.conditional_error,
         repeat1($.MetaDataEntry),
       ),
+    // A conditional standing where a VALUE is required (`x = #if js a #else b
+    // #end;`). The `conditional` extra cannot serve here: extras are skipped
+    // between tokens, so the `=` is left with no right-hand side at all. This
+    // is the same construct, spelled as an expression, with each branch an
+    // expression rather than a statement. Aliased to `conditional` so the node
+    // type consumers match on does not change.
+    _conditional_expr: ($) =>
+      alias(
+        prec.right(
+          PREC.CONDITIONAL,
+          seq(
+            "#if",
+            $.compile_condition,
+            $._conditional_value,
+            repeat(alias($._conditional_expr_elseif, $.conditional_elseif)),
+            optional(alias($._conditional_expr_else, $.conditional_else)),
+            $.conditional_end,
+          ),
+        ),
+        $.conditional,
+      ),
+    _conditional_expr_elseif: ($) =>
+      seq("#elseif", $.compile_condition, $._conditional_value),
+    _conditional_expr_else: ($) => seq("#else", $._conditional_value),
+    // Deliberately narrower than $._Expr: a branch here is a VALUE, never a
+    // statement. Admitting EVars or EBlock would let this rule capture the
+    // ordinary statement-level conditional (`#if js var x = 1; #end`), which
+    // the `conditional` extra already handles correctly, and the semicolon
+    // would then have nowhere to go.
+    _conditional_value: ($) =>
+      choice($.EBinop, $.ETernary, $.EUnop, $.ECall, $.EField, $.EArray, $._expr_atom),
     conditional_elseif: ($) =>
       seq("#elseif", $.compile_condition, repeat($._conditional_body)),
     conditional_else: ($) => seq("#else", repeat($._conditional_body)),
