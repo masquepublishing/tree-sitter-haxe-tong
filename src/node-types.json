@@ -642,6 +642,10 @@
             "named": false
           },
           {
+            "type": "?",
+            "named": false
+          },
+          {
             "type": "ComplexType",
             "named": true
           },

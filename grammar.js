@@ -111,6 +111,11 @@ export default grammar({
     global: (_) => RESERVED_KEYWORDS,
   },
   conflicts: ($) => [
+    // A declarator in a var statement is ambiguous with itself: at `=` the
+    // parser can take the initializer or stop and let the enclosing EVars be
+    // reduced. GLR has to carry both, or the third and later declarator in
+    // `var a = 1, b = 2, c = 3;` is lost.
+    [$._var_declarator],
     // INTEGRATION-ONLY. Neither fix needs this alone; together they do.
     // `fix/extern-field-modifier` makes `extern` a field modifier, and
     // `fix/modifier-in-conditional-body` makes a bare modifier a legal
@@ -381,14 +386,14 @@ export default grammar({
         PREC.ASSIGN,
         seq(
           choice("var", "final"),
-          commaSep1(
-            seq(
-              field("name", $.identifier),
-              optional(field("type", $._type_annotation)),
-              optional(seq("=", field("value", $._Expr))),
-            ),
-          ),
+          commaSep1($._var_declarator),
         ),
+      ),
+    _var_declarator: ($) =>
+      seq(
+        field("name", $.identifier),
+        optional(field("type", $._type_annotation)),
+        optional(seq("=", field("value", $._Expr))),
       ),
     ETernary: ($) =>
       prec.right(
@@ -471,11 +476,18 @@ export default grammar({
         -1,
         seq(
           "{",
-          commaSep(
+          // A trailing comma after the last field is legal Haxe and is the
+          // house style for multi-line callback configs. 73 files here.
+          optional(
             seq(
-              field("name", choice($.identifier, $.String)),
-              ":",
-              field("value", $._expr_value),
+              commaSep1(
+                seq(
+                  field("name", choice($.identifier, $.String)),
+                  ":",
+                  field("value", $._Expr),
+                ),
+              ),
+              optional(","),
             ),
           ),
           "}",
@@ -488,7 +500,10 @@ export default grammar({
           "[",
           optional(
             choice(
-              commaSep($._Expr),
+              // Haxe permits a trailing comma after the last element
+              // (`["a", "b",]`), common in hand-maintained tables where
+              // every line ends the same way. 62 files here.
+              seq(commaSep1($._Expr), optional(",")),
               alias($._comprehension_for, $.EFor),
               $.EWhile,
             ),
@@ -724,10 +739,22 @@ export default grammar({
           1,
           field(
             "TFunction",
-            seq(field("arg", $._base_type), "->", field("ret", $.ComplexType)),
+            seq(
+              // The `?` marks an optional argument (`MBitmap->?Object->Void`),
+              // which the arg had no room for, so any function type carrying
+              // one failed along with the field or parameter declaring it. It
+              // is a separate alternative rather than an optional("?") because
+              // without the "?" the two sequences are identical, an ambiguity
+              // tree-sitter cannot resolve.
+              field("arg", choice($._base_type, $._optional_function_type_arg)),
+              "->",
+              field("ret", $.ComplexType),
+            ),
           ),
         ),
       ),
+
+    _optional_function_type_arg: ($) => seq("?", $._base_type),
 
     _base_type: ($) =>
       choice(
@@ -963,10 +990,20 @@ export default grammar({
         /\d[\d_]*/,
       ),
 
+    // Three gaps against the Haxe spec, all in the same token:
+    //   - a leading-dot fraction (`.5`, `g.lineStyle(.5, ...)`) is a legal
+    //     Float; 162 files here use one, and every occurrence broke the
+    //     enclosing expression, class field, or call.
+    //   - the exponent marker was written `[ee]`, a character class holding
+    //     the same letter twice, so it accepted only lowercase `e`. `1.0E5`
+    //     is equally legal and appears in 42 files.
+    //   - the bare-exponent form required TWO or more leading digits
+    //     (`\d[\d_]+`), so `1e5` did not parse while `10e5` did.
     Float: (_) =>
       choice(
-        /\d[\d_]*\.\d[\d_]*([ee][+-]?\d[\d_]*)?/,
-        /\d[\d_]+[ee][+-]?\d[\d_]*/,
+        /\d[\d_]*\.\d[\d_]*([eE][+-]?\d[\d_]*)?/,
+        /\.\d[\d_]*([eE][+-]?\d[\d_]*)?/,
+        /\d[\d_]*[eE][+-]?\d[\d_]*/,
       ),
 
     String: ($) =>
