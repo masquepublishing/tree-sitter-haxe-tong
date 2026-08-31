@@ -111,13 +111,17 @@ export default grammar({
     global: (_) => RESERVED_KEYWORDS,
   },
   conflicts: ($) => [
+    // A declarator in a var statement is ambiguous with itself: at `=` the
+    // parser can take the initializer or stop and let the enclosing EVars be
+    // reduced. GLR has to carry both, or the third and later declarator in
+    // `var a = 1, b = 2, c = 3;` is lost.
+    [$._var_declarator],
     // INTEGRATION-ONLY. Neither fix needs this alone; together they do.
     // `fix/extern-field-modifier` makes `extern` a field modifier, and
     // `fix/modifier-in-conditional-body` makes a bare modifier a legal
     // conditional body. A modifier run inside `#if` can then be read as the
     // conditional's body or as the head of any declaration it guards, and
     // nothing separates them until the run ends.
-    [$._var_declarator],
     [$.ClassMethod, $.ClassType, $.ClassVar, $.DefType, $._conditional_body],
     [
       $.ClassType,
