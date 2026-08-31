@@ -489,7 +489,10 @@ export default grammar({
           "[",
           optional(
             choice(
-              commaSep($._Expr),
+              // Haxe permits a trailing comma after the last element
+              // (`["a", "b",]`), common in hand-maintained tables where
+              // every line ends the same way. 62 files here.
+              seq(commaSep1($._Expr), optional(",")),
               alias($._comprehension_for, $.EFor),
               $.EWhile,
             ),
