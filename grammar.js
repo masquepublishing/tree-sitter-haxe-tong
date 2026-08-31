@@ -735,10 +735,22 @@ export default grammar({
           1,
           field(
             "TFunction",
-            seq(field("arg", $._base_type), "->", field("ret", $.ComplexType)),
+            seq(
+              // The `?` marks an optional argument (`MBitmap->?Object->Void`),
+              // which the arg had no room for, so any function type carrying
+              // one failed along with the field or parameter declaring it. It
+              // is a separate alternative rather than an optional("?") because
+              // without the "?" the two sequences are identical, an ambiguity
+              // tree-sitter cannot resolve.
+              field("arg", choice($._base_type, $._optional_function_type_arg)),
+              "->",
+              field("ret", $.ComplexType),
+            ),
           ),
         ),
       ),
+
+    _optional_function_type_arg: ($) => seq("?", $._base_type),
 
     _base_type: ($) =>
       choice(
