@@ -476,7 +476,7 @@ export default grammar({
             seq(
               field("name", choice($.identifier, $.String)),
               ":",
-              field("value", $._expr_value),
+              field("value", $._Expr),
             ),
           ),
           "}",
